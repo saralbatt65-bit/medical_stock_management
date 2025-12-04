@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Report - MedStock</title>
+    <link rel="stylesheet" href="css/report.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search reports...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="report-header">
+            <h1>Sales Report</h1>
+            <p>Comprehensive analysis of your medical sales performance</p>
+        </div>
+
+        <!-- Date Range Selector -->
+        <div class="date-selector">
+            <div class="date-group">
+                <label for="startDate"><i class="fas fa-calendar-start"></i> Start Date</label>
+                <input type="date" id="startDate" value="2025-10-01">
+            </div>
+            <div class="date-group">
+                <label for="endDate"><i class="fas fa-calendar-end"></i> End Date</label>
+                <input type="date" id="endDate" value="2025-10-08">
+            </div>
+            <button class="btn btn-primary" id="applyDateRange">
+                <i class="fas fa-sync-alt"></i> Apply
+            </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Total Sales Today</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="2450">₹0</span>
+                    </div>
+                    <div class="trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12% from yesterday</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Monthly Revenue</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="18560">₹0</span>
+                    </div>
+                    <div class="trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>8% from last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Top-Selling Medicine</h3>
+                    <div class="stat-value">
+                        <span>Paracetamol</span>
+                    </div>
+                    <div class="trend">
+                        <span>1,250 units sold</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Recent Transactions</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="42">0</span>
+                    </div>
+                    <div class="trend">
+                        <span>In the last 24 hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h2>Sales Trend (Last 7 Days)</h2>
+                <canvas id="salesChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h2>Top Selling Medicines</h2>
+                <canvas id="topSellingChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transactions-section">
+            <h2>Recent Transactions</h2>
+            <div class="transactions-table">
+                <div class="table-header">
+                    <div>Transaction ID</div>
+                    <div>Customer</div>
+                    <div>Medicine</div>
+                    <div>Quantity</div>
+                    <div>Amount</div>
+                    <div>Date</div>
+                </div>
+                <div class="table-body" id="transactionsBody">
+                    <!-- Transactions will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/report.js"></script>
+</body>
+</html>

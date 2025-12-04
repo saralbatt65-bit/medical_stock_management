@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Medicine - MedStock</title>
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>Add New Medicine</h1>
+                <p>Fill in the details below to add a new medicine to your inventory</p>
+            </div>
+
+            <form id="medicineForm" class="medicine-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="input-icon floating">
+                            <i class="fas fa-pills"></i>
+                            <input type="text" id="medicineName" placeholder=" " required>
+                            <label for="medicineName">Medicine Name</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-icon floating">
+                            <i class="fas fa-barcode"></i>
+                            <input type="text" id="batchNo" placeholder=" " required>
+                            <label for="batchNo">Batch Number</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="input-icon floating">
+                            <i class="fas fa-hashtag"></i>
+                            <input type="number" id="quantity" placeholder=" " min="1" required>
+                            <label for="quantity">Quantity</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-icon floating">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date" id="expiryDate" placeholder=" " required>
+                            <label for="expiryDate">Expiry Date</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="input-icon floating">
+                            <i class="fas fa-truck"></i>
+                            <input type="text" id="supplierName" placeholder=" " required>
+                            <label for="supplierName">Supplier Name</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-icon floating">
+                            <i class="fas fa-tag"></i>
+                            <input type="number" id="price" placeholder=" " step="0.01" min="0" required>
+                            <label for="price">Price per Unit (₹)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="input-icon floating">
+                            <i class="fas fa-list"></i>
+                            <select id="category" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="analgesics">Analgesics</option>
+                                <option value="antibiotics">Antibiotics</option>
+                                <option value="antipyretics">Antipyretics</option>
+                                <option value="antiseptics">Antiseptics</option>
+                                <option value="vitamins">Vitamins</option>
+                                <option value="supplements">Supplements</option>
+                                <option value="others">Others</option>
+                            </select>
+                            <label for="category">Category</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-outline" onclick="resetForm()">Reset</button>
+                    <button type="submit" class="btn btn-primary">Add Medicine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/form.js"></script>
+</body>
+</html>

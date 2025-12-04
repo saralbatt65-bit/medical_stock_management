@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings & Profile - MedStock</title>
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search settings...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="settings-header">
+            <h1>Settings & Profile</h1>
+            <p>Manage your account preferences and system settings</p>
+        </div>
+
+        <div class="settings-layout">
+            <!-- Sidebar Navigation -->
+            <div class="settings-sidebar">
+                <ul class="nav-tabs">
+                    <li class="nav-item active" data-tab="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </li>
+                    <li class="nav-item" data-tab="account">
+                        <i class="fas fa-lock"></i>
+                        <span>Account</span>
+                    </li>
+                    <li class="nav-item" data-tab="preferences">
+                        <i class="fas fa-cog"></i>
+                        <span>Preferences</span>
+                    </li>
+                    <li class="nav-item" data-tab="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="settings-content">
+                <!-- Profile Tab -->
+                <div class="tab-content active" id="profile-tab">
+                    <div class="tab-header">
+                        <h2>Profile Information</h2>
+                        <p>Update your personal information and profile picture</p>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <div class="profile-picture">
+                            <div class="picture-container">
+                                <img src="assets/profile.png" alt="Profile Picture" id="profileImage">
+                                <div class="overlay">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Change Photo</span>
+                                </div>
+                                <input type="file" id="profileUpload" accept="image/*" style="display: none;">
+                            </div>
+                            <button class="btn btn-outline" id="uploadBtn">
+                                <i class="fas fa-upload"></i> Upload New
+                            </button>
+                        </div>
+                        
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" value="Admin User">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="admin@medstock.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" value="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="role">Role</label>
+                                <input type="text" id="role" value="Administrator" readonly>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-outline">Cancel</button>
+                                <button class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Tab -->
+                <div class="tab-content" id="account-tab">
+                    <div class="tab-header">
+                        <h2>Account Settings</h2>
+                        <p>Manage your account security and preferences</p>
+                    </div>
+                    
+                    <div class="account-section">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="currentPassword" placeholder="Enter current password">
+                                <i class="fas fa-eye toggle-password" onclick="togglePassword('currentPassword')"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="newPassword" placeholder="Enter new password">
+                                <i class="fas fa-eye toggle-password" onclick="togglePassword('newPassword')"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                                <i class="fas fa-eye toggle-password" onclick="togglePassword('confirmPassword')"></i>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Update Password</button>
+                        </div>
+                    </div>
+                    
+                    <div class="danger-zone">
+                        <h3>Danger Zone</h3>
+                        <p>Permanently delete your account and all associated data</p>
+                        <button class="btn btn-danger">
+                            <i class="fas fa-trash-alt"></i> Delete Account
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="tab-content" id="preferences-tab">
+                    <div class="tab-header">
+                        <h2>Preferences</h2>
+                        <p>Customize your experience with MedStock</p>
+                    </div>
+                    
+                    <div class="preferences-section">
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h3>Dark Mode</h3>
+                                <p>Enable dark theme for better viewing in low light</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="darkModeToggle" checked>
+                                <label for="darkModeToggle" class="switch-label">
+                                    <span class="switch-inner"></span>
+                                    <span class="switch-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h3>Email Notifications</h3>
+                                <p>Receive email notifications for important updates</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <label for="emailNotifications" class="switch-label">
+                                    <span class="switch-inner"></span>
+                                    <span class="switch-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h3>Expiry Alerts</h3>
+                                <p>Get notified about medicines nearing expiration</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="expiryAlerts" checked>
+                                <label for="expiryAlerts" class="switch-label">
+                                    <span class="switch-inner"></span>
+                                    <span class="switch-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h3>Low Stock Alerts</h3>
+                                <p>Receive alerts when medicine stock is running low</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="stockAlerts" checked>
+                                <label for="stockAlerts" class="switch-label">
+                                    <span class="switch-inner"></span>
+                                    <span class="switch-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h3>Language</h3>
+                                <p>Select your preferred language</p>
+                            </div>
+                            <div class="select-wrapper">
+                                <select id="language">
+                                    <option value="en">English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content" id="notifications-tab">
+                    <div class="tab-header">
+                        <h2>Notification Preferences</h2>
+                        <p>Choose how you want to be notified</p>
+                    </div>
+                    
+                    <div class="notifications-section">
+                        <div class="notification-group">
+                            <h3>Email Notifications</h3>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Expiry Alerts</h4>
+                                    <p>Get emails about medicines nearing expiration</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="emailExpiry" checked>
+                                    <label for="emailExpiry" class="switch-label">
+                                        <span class="switch-inner"></span>
+                                        <span class="switch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Low Stock Alerts</h4>
+                                    <p>Get emails when medicine stock is running low</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="emailStock" checked>
+                                    <label for="emailStock" class="switch-label">
+                                        <span class="switch-inner"></span>
+                                        <span class="switch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Sales Reports</h4>
+                                    <p>Receive daily sales summary emails</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="emailSales">
+                                    <label for="emailSales" class="switch-label">
+                                        <span class="switch-inner"></span>
+                                        <span class="switch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-group">
+                            <h3>Push Notifications</h3>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Expiry Alerts</h4>
+                                    <p>Get push notifications about expiring medicines</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="pushExpiry" checked>
+                                    <label for="pushExpiry" class="switch-label">
+                                        <span class="switch-inner"></span>
+                                        <span class="switch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Low Stock Alerts</h4>
+                                    <p>Get push notifications when stock is low</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="pushStock" checked>
+                                    <label for="pushStock" class="switch-label">
+                                        <span class="switch-inner"></span>
+                                        <span class="switch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>System Updates</h4>
+                                    <p>Get notified about system maintenance and updates</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="pushSystem">
+                                    <label for="pushSystem" class="switch-label">
+                                        <span class="switch-inner"></span>
+                                        <span class="switch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/settings.js"></script>
+</body>
+</html>

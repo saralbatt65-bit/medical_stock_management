@@ -1,0 +1,5 @@
+node_modules/
+.env
+database/*.sqlite
+update_password.js
+*.log

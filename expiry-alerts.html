@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expiry Alerts - MedStock</title>
+    <link rel="stylesheet" href="css/expiry.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search medicines...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="expiry-header">
+            <h1>Expiry Alerts</h1>
+            <p>Monitor medicines nearing expiration dates</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Expired Medicines</h3>
+                    <div class="stat-value">
+                        <span id="expiredCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Expiring Soon (30 days)</h3>
+                    <div class="stat-value">
+                        <span id="expiringSoonCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon info">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Expiring This Month</h3>
+                    <div class="stat-value">
+                        <span id="expiringThisMonthCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="timeFilter"><i class="fas fa-filter"></i> Time Range</label>
+                <select id="timeFilter">
+                    <option value="all">All Expired/Expiring</option>
+                    <option value="expired">Expired Only</option>
+                    <option value="30days">Within 30 Days</option>
+                    <option value="thisMonth">This Month</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortFilter"><i class="fas fa-sort"></i> Sort By</label>
+                <select id="sortFilter">
+                    <option value="expiry">Expiry Date</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="days">Days Left</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Expiry Cards -->
+        <div class="expiry-grid" id="expiryGrid">
+            <!-- Expiry cards will be dynamically inserted here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="btn btn-outline" id="prevPage"><i class="fas fa-chevron-left"></i> Previous</button>
+            <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">5</span></span>
+            <button class="btn btn-outline" id="nextPage">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script src="js/expiry.js"></script>
+</body>
+</html>

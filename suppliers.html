@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers - MedStock</title>
+    <link rel="stylesheet" href="css/suppliers.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search suppliers...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="suppliers-header">
+            <h1>Supplier Management</h1>
+            <p>Manage your medical suppliers and their information</p>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button class="btn btn-primary" id="addSupplierBtn">
+                <i class="fas fa-plus-circle"></i> Add New Supplier
+            </button>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="sortFilter"><i class="fas fa-sort"></i> Sort By</label>
+                    <select id="sortFilter">
+                        <option value="name">Name (A-Z)</option>
+                        <option value="medicines">Medicines Supplied</option>
+                        <option value="company">Company</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suppliers Grid -->
+        <div class="suppliers-grid" id="suppliersGrid">
+            <!-- Supplier cards will be dynamically inserted here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="btn btn-outline" id="prevPage"><i class="fas fa-chevron-left"></i> Previous</button>
+            <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">5</span></span>
+            <button class="btn btn-outline" id="nextPage">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Add/Edit Supplier Modal -->
+    <div class="modal" id="supplierModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Supplier</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="supplierForm">
+                    <input type="hidden" id="supplierId">
+                    <div class="form-group">
+                        <label for="supplierName">Supplier Name</label>
+                        <input type="text" id="supplierName" placeholder="Enter supplier name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" placeholder="Enter company name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" placeholder="Enter email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone</label>
+                            <input type="tel" id="contactPhone" placeholder="Enter phone number" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" placeholder="Enter full address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicinesSupplied">Medicines Supplied (comma separated)</label>
+                        <input type="text" id="medicinesSupplied" placeholder="e.g., Paracetamol, Ibuprofen, Aspirin">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Supplier</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/suppliers.js"></script>
+</body>
+</html>

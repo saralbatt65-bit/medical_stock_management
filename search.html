@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search & Filter - MedStock</title>
+    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search medicines...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="search-header">
+            <h1>Search & Filter</h1>
+            <p>Find medicines quickly with advanced filtering options</p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="search-filters">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by medicine name, batch, supplier...">
+            </div>
+            
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label for="categoryFilter"><i class="fas fa-list"></i> Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="analgesics">Analgesics</option>
+                        <option value="antibiotics">Antibiotics</option>
+                        <option value="antipyretics">Antipyretics</option>
+                        <option value="antiseptics">Antiseptics</option>
+                        <option value="vitamins">Vitamins</option>
+                        <option value="supplements">Supplements</option>
+                        <option value="others">Others</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="supplierFilter"><i class="fas fa-truck"></i> Supplier</label>
+                    <select id="supplierFilter">
+                        <option value="">All Suppliers</option>
+                        <option value="medisupply">MediSupply Distributors</option>
+                        <option value="pharmahealth">PharmaHealth Ltd</option>
+                        <option value="globalmeds">Global Meds Inc</option>
+                        <option value="healthplus">HealthPlus Suppliers</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="availabilityFilter"><i class="fas fa-box"></i> Availability</label>
+                    <select id="availabilityFilter">
+                        <option value="">All</option>
+                        <option value="sufficient">Sufficient Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="critical">Critical Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="expiryFilter"><i class="fas fa-calendar-alt"></i> Expiry</label>
+                    <select id="expiryFilter">
+                        <option value="">All</option>
+                        <option value="safe">Safe (6+ months)</option>
+                        <option value="soon">Expiring Soon (1-6 months)</option>
+                        <option value="critical">Expiring Critical (0-1 month)</option>
+                        <option value="expired">Expired</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" id="resetFilters">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Info -->
+        <div class="results-info">
+            <p>Showing <span id="resultCount">0</span> results</p>
+            <div class="sort-options">
+                <label for="sortFilter"><i class="fas fa-sort"></i> Sort by:</label>
+                <select id="sortFilter">
+                    <option value="name">Name (A-Z)</option>
+                    <option value="expiry">Expiry Date</option>
+                    <option value="quantity">Quantity</option>
+                    <option value="category">Category</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="results-grid" id="resultsGrid">
+            <!-- Results will be dynamically inserted here -->
+            <div class="no-results" id="noResults" style="display: none; text-align: center; grid-column: 1 / -1;">
+                <i class="fas fa-search fa-3x" style="margin-bottom: 20px; color: var(--text-muted);"></i>
+                <h3>No medicines found</h3>
+                <p>Try adjusting your search criteria or add a new medicine</p>
+                <button class="btn btn-primary" onclick="window.location.href='add-medicine.php'" style="margin-top: 20px;">
+                    <i class="fas fa-plus-circle"></i> Add New Medicine
+                </button>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="btn btn-outline" id="prevPage"><i class="fas fa-chevron-left"></i> Previous</button>
+            <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">5</span></span>
+            <button class="btn btn-outline" id="nextPage">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script src="js/search.js"></script>
+</body>
+</html>

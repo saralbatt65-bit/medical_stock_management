@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock List - MedStock</title>
+    <link rel="stylesheet" href="css/stock.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search medicines...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="stock-header">
+            <h1>Medicine Stock List</h1>
+            <p>Manage your medical inventory efficiently</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="categoryFilter"><i class="fas fa-list"></i> Category</label>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="analgesics">Analgesics</option>
+                    <option value="antibiotics">Antibiotics</option>
+                    <option value="antipyretics">Antipyretics</option>
+                    <option value="antiseptics">Antiseptics</option>
+                    <option value="vitamins">Vitamins</option>
+                    <option value="supplements">Supplements</option>
+                    <option value="others">Others</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="supplierFilter"><i class="fas fa-truck"></i> Supplier</label>
+                <select id="supplierFilter">
+                    <option value="">All Suppliers</option>
+                    <option value="medisupply">MediSupply Distributors</option>
+                    <option value="pharmahealth">PharmaHealth Ltd</option>
+                    <option value="globalmeds">Global Meds Inc</option>
+                    <option value="healthplus">HealthPlus Suppliers</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortFilter"><i class="fas fa-sort"></i> Sort By</label>
+                <select id="sortFilter">
+                    <option value="name">Name (A-Z)</option>
+                    <option value="expiry">Expiry Date</option>
+                    <option value="quantity">Quantity</option>
+                    <option value="category">Category</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Stock Cards -->
+        <div class="stock-grid" id="stockGrid">
+            <!-- Stock cards will be dynamically inserted here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="btn btn-outline" id="prevPage"><i class="fas fa-chevron-left"></i> Previous</button>
+            <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">5</span></span>
+            <button class="btn btn-outline" id="nextPage">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script src="js/stock.js"></script>
+</body>
+</html>

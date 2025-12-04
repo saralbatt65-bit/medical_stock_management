@@ -1,0 +1,110 @@
+# Database Connection Configuration
+
+## Database Details
+- Host: localhost
+- Database Name: medstock
+- Username: root
+- Password: (empty by default in most local installations)
+
+## Connection String for Different Languages
+
+### PHP (PDO)
+```php
+$pdo = new PDO("mysql:host=localhost;dbname=medstock", "root", "");
+```
+
+### Python (MySQL Connector)
+```python
+import mysql.connector
+connection = mysql.connector.connect(
+    host='localhost',
+    database='medstock',
+    user='root',
+    password=''
+)
+```
+
+### Node.js (mysql2)
+```javascript
+const mysql = require('mysql2');
+const connection = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'medstock'
+});
+```
+
+### Java (JDBC)
+```java
+String url = "jdbc:mysql://localhost:3306/medstock";
+String username = "root";
+String password = "";
+Connection connection = DriverManager.getConnection(url, username, password);
+```
+
+## Common SQL Queries
+
+### Get all medicines with supplier and category information
+```sql
+SELECT 
+    m.id,
+    m.name,
+    m.batch_number,
+    m.quantity,
+    m.expiry_date,
+    s.name AS supplier_name,
+    c.name AS category_name
+FROM medicines m
+LEFT JOIN suppliers s ON m.supplier_id = s.id
+LEFT JOIN categories c ON m.category_id = c.id
+ORDER BY m.name;
+```
+
+### Get medicines expiring within 30 days
+```sql
+SELECT 
+    m.id,
+    m.name,
+    m.batch_number,
+    m.quantity,
+    m.expiry_date,
+    s.name AS supplier_name,
+    DATEDIFF(m.expiry_date, CURDATE()) AS days_until_expiry
+FROM medicines m
+LEFT JOIN suppliers s ON m.supplier_id = s.id
+WHERE m.expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+ORDER BY m.expiry_date;
+```
+
+### Get low stock medicines (less than 50 units)
+```sql
+SELECT 
+    m.id,
+    m.name,
+    m.batch_number,
+    m.quantity,
+    c.name AS category_name
+FROM medicines m
+LEFT JOIN categories c ON m.category_id = c.id
+WHERE m.quantity < 50
+ORDER BY m.quantity;
+```
+
+### Add a new medicine
+```sql
+INSERT INTO medicines (name, batch_number, quantity, expiry_date, supplier_id, price_per_unit, category_id)
+VALUES ('Medicine Name', 'BATCH123', 100, '2026-12-31', 1, 1.50, 1);
+```
+
+### Update a medicine
+```sql
+UPDATE medicines 
+SET name = 'New Name', quantity = 150, expiry_date = '2027-06-30'
+WHERE id = 1;
+```
+
+### Delete a medicine
+```sql
+DELETE FROM medicines WHERE id = 1;
+```

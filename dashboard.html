@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MedStock</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Med<span>Stock</span></h2>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="assets/profile.png" alt="Profile">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome back! Here's what's happening with your medical inventory today.</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="card-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Total Medicines</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="1248">0</span>
+                    </div>
+                    <div class="trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12% from last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Low Stock Alerts</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="24">0</span>
+                    </div>
+                    <div class="trend negative">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>5% from last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon danger">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Expired Medicines</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="8">0</span>
+                    </div>
+                    <div class="trend negative">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>3% from last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Total Suppliers</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="42">0</span>
+                    </div>
+                    <div class="trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>7% from last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Total Sales</h3>
+                    <div class="stat-value">
+                        <span>₹<span class="counter" data-target="24560">0</span></span>
+                    </div>
+                    <div class="trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>18% from last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Pending Orders</h3>
+                    <div class="stat-value">
+                        <span class="counter" data-target="16">0</span>
+                    </div>
+                    <div class="trend neutral">
+                        <i class="fas fa-minus"></i>
+                        <span>No change</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <a href="add-medicine.html" class="action-card">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add Medicine</span>
+                </a>
+                <a href="stock-list.html" class="action-card">
+                    <i class="fas fa-list"></i>
+                    <span>View Stock</span>
+                </a>
+                <a href="expiry-alerts.html" class="action-card">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span>Expiry Alerts</span>
+                </a>
+                <a href="suppliers.html" class="action-card">
+                    <i class="fas fa-truck-loading"></i>
+                    <span>Suppliers</span>
+                </a>
+                <a href="sales-report.html" class="action-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Sales Report</span>
+                </a>
+                <a href="settings.html" class="action-card">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Added new medicine</h4>
+                        <p>Paracetamol 500mg was added to inventory</p>
+                        <span class="time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Low stock alert</h4>
+                        <p>Insulin is running low (5 units remaining)</p>
+                        <span class="time">4 hours ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>New supplier added</h4>
+                        <p>MediSupply Distributors registered</p>
+                        <span class="time">1 day ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Sale completed</h4>
+                        <p>Sold 10 units of Amoxicillin</p>
+                        <span class="time">2 days ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
